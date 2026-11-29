@@ -1,0 +1,1 @@
+web: gunicorn wsgi:app --chdir flaskapp -b 0.0.0.0:$PORT

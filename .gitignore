@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+flaskapp/static/uploads/
+flaskapp/static/plots/
+.DS_Store

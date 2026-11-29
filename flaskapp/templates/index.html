@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+  {% endif %}
+
+  <fieldset>
+    <legend>Загрузите изображение и укажите порядок каналов</legend>
+    
+    <form method="POST" enctype="multipart/form-data">
+      {{ form.hidden_tag() }}
+      
+      <div class="mb-3">
+        {{ form.order.label(class="form-label") }}
+        {{ form.order(class="form-control") }}
+      </div>
+      
+      <div class="mb-3">
+        {{ form.upload.label(class="form-label") }}
+        {{ form.upload(class="form-control") }}
+      </div>
+      
+      <div class="mb-3">
+        {{ form.recaptcha() }}
+      </div>
+      
+      <div class="mb-3">
+        {{ form.submit(class="btn btn-primary") }}
+      </div>
+    </form>
+  </fieldset>
+{% endblock %}

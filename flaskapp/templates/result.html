@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <fieldset>
+    <legend>Результат (порядок: {{ order }})</legend>
+    <table class="table table-bordered">
+      <tr>
+        <th>Исходное изображение</th>
+        <th>Результат</th>
+      </tr>
+      <tr>
+        <td><img src="{{ original }}" width="300" class="img-fluid"></td>
+        <td><img src="{{ result }}" width="300" class="img-fluid"></td>
+      </tr>
+    </table>
+  </fieldset>
+
+  <fieldset>
+    <legend>Графики</legend>
+    <h4>Распределение цветов (исходное)</h4>
+    <img src="{{ hist }}" width="600" class="img-fluid">
+
+    <h4>Среднее значение цвета по вертикали</h4>
+    <img src="{{ vert }}" width="600" class="img-fluid">
+
+    <h4>Среднее значение цвета по горизонтали</h4>
+    <img src="{{ horiz }}" width="600" class="img-fluid">
+  </fieldset>
+
+  <a href="{{ url_for('index') }}" class="btn btn-secondary mt-3">Назад</a>
+{% endblock %}
